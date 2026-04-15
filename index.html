@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Skill Gap Analyzer</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #667eea, #764ba2);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .box {
+      background: white;
+      color: black;
+      width: 40%;
+      min-width: 300px;
+      padding: 20px;
+      border-radius: 15px;
+      margin: 10px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      padding: 8px;
+      margin: 5px 0;
+      border-radius: 5px;
+    }
+
+    .missing {
+      background: #ff4d4d;
+      color: white;
+    }
+
+    .extra {
+      background: #ffd966;
+    }
+
+    .common {
+      background: #66ff99;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      background: #00c9a7;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #00a98f;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🎯 Skill Gap Analyzer</h1>
+  <p>Compare University Syllabus with Industry Skills</p>
+
+  <button onclick="analyze()">Analyze Gap</button>
+
+  <div class="container">
+    <div class="box">
+      <h2>📚 University Subjects</h2>
+      <ul id="university"></ul>
+    </div>
+
+    <div class="box">
+      <h2>💼 Industry Skills</h2>
+      <ul id="industry"></ul>
+    </div>
+  </div>
+
+  <script>
+    const universitySubjects = [
+      "Operating Systems",
+      "Discrete Mathematics",
+      "Computer Networks",
+      "Theory of Computation",
+      "Compiler Design"
+    ];
+
+    const industrySkills = [
+      "Git",
+      "React",
+      "Node.js",
+      "APIs",
+      "System Design",
+      "Databases"
+    ];
+
+    function analyze() {
+      const uniList = document.getElementById("university");
+      const indList = document.getElementById("industry");
+
+      uniList.innerHTML = "";
+      indList.innerHTML = "";
+
+      universitySubjects.forEach(sub => {
+        let li = document.createElement("li");
+
+        if (industrySkills.includes(sub)) {
+          li.className = "common";
+        } else {
+          li.className = "extra";
+        }
+
+        li.textContent = sub;
+        uniList.appendChild(li);
+      });
+
+      industrySkills.forEach(skill => {
+        let li = document.createElement("li");
+
+        if (!universitySubjects.includes(skill)) {
+          li.className = "missing";
+        } else {
+          li.className = "common";
+        }
+
+        li.textContent = skill;
+        indList.appendChild(li);
+      });
+    }
+  </script>
+
+</body>
+</html>
